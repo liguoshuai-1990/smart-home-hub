@@ -1,0 +1,69 @@
+# 设备配置文件
+
+# 灯光设备
+lights:
+  main_light:
+    name: "主灯"
+    type: "light"
+    provider: "huawei"  # huawei / yeelight / tuya / homeassistant
+    entity_id: "light.main_light"  # Home Assistant entity_id
+    room: "客厅"
+    capabilities:
+      - on_off
+      - brightness
+      - color_temp
+      # - color  # 如果支持RGB
+
+# 投影仪设备
+projectors:
+  main_projector:
+    name: "投影仪"
+    type: "projector"
+    provider: "xgimi"
+    entity_id: "media_player.projector"
+    host: ""  # 投影仪IP，待填写
+    room: "客厅"
+    capabilities:
+      - on_off
+      - input_select
+      - volume
+
+# 空调设备 (Phase 2)
+air_conditioners:
+  main_ac:
+    name: "空调"
+    type: "ac"
+    provider: "gree"
+    entity_id: "climate.main_ac"
+    room: "客厅"
+    capabilities:
+      - on_off
+      - temperature
+      - mode
+    enabled: false  # 待红外模块确认后启用
+
+# 摄像头/监视器
+cameras:
+  door_camera:
+    name: "门外监视器"
+    type: "camera"
+    provider: "tplink"
+    entity_id: "camera.door"
+    room: "门口"
+    capabilities:
+      - snapshot
+      - stream
+
+# 场景定义
+scenes:
+  movie_night:
+    name: "观影模式"
+    description: "关闭灯光，打开投影仪"
+    
+  good_night:
+    name: "晚安模式"
+    description: "关闭所有设备，空调调至舒适温度"
+    
+  leave_home:
+    name: "离家模式"
+    description: "关闭所有设备"

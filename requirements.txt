@@ -1,0 +1,47 @@
+# CrabHut 依赖
+
+# 核心
+pyyaml>=6.0
+pydantic>=2.0
+python-dotenv>=1.0
+
+# 异步
+aiohttp>=3.9
+websockets>=12.0
+
+# Home Assistant 客户端
+aiohomeassistant>=0.1.0
+
+# 语音处理
+# VAD
+webrtcvad>=2.0.26
+
+# ASR - 可选
+# openai-whisper>=20231117  # 如果使用官方 whisper
+# vosk>=0.3.45              # 如果使用 vosk
+
+# TTS
+# piper-tts>=1.2.0          # 如果使用 piper
+
+# 唤醒词
+# pvporcupine>=3.0.0        # 如果使用 Picovoice Porcupine
+# openwakeword>=0.5.0       # 如果使用 OpenWakeWord
+
+# Web API
+fastapi>=0.109
+uvicorn>=0.27
+python-multipart>=0.0.6
+
+# 音频
+pyaudio>=0.2.14
+soundfile>=0.12
+numpy>=1.26
+
+# 工具
+rich>=13.0
+loguru>=0.7
+
+# 测试
+pytest>=8.0
+pytest-asyncio>=0.23
+pytest-cov>=4.1

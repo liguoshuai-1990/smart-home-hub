@@ -1,0 +1,180 @@
+# 意图配置文件
+
+# 灯光控制
+light_on:
+  description: "打开灯"
+  examples:
+    - "开灯"
+    - "打开灯"
+    - "把灯打开"
+    - "开一下灯"
+  slots:
+    room:
+      type: "room"
+      optional: true
+      examples: ["客厅", "卧室", "厨房", "卫生间"]
+
+light_off:
+  description: "关闭灯"
+  examples:
+    - "关灯"
+    - "把灯关掉"
+    - "关一下灯"
+    - "关上灯"
+  slots:
+    room:
+      type: "room"
+      optional: true
+
+light_brightness_up:
+  description: "调亮灯光"
+  examples:
+    - "灯光调亮"
+    - "把灯调亮一点"
+    - "灯太暗了"
+    - "亮一点"
+
+light_brightness_down:
+  description: "调暗灯光"
+  examples:
+    - "灯光调暗"
+    - "把灯调暗一点"
+    - "灯太亮了"
+    - "暗一点"
+
+light_brightness_set:
+  description: "设置灯光亮度"
+  examples:
+    - "灯光调到{percent}%"
+    - "亮度设为{percent}"
+  slots:
+    percent:
+      type: "number"
+      required: true
+      range: [1, 100]
+
+light_color_temp:
+  description: "设置色温"
+  examples:
+    - "把灯调成暖色"
+    - "冷色光"
+    - "暖黄光"
+    - "白光"
+  slots:
+    color_temp:
+      type: "color_temp"
+      values:
+        warm: ["暖色", "暖黄", "暖光", "黄色"]
+        neutral: ["中性", "自然光"]
+        cool: ["冷色", "冷白", "白光", "冷光"]
+
+# 投影仪控制
+projector_on:
+  description: "打开投影仪"
+  examples:
+    - "打开投影"
+    - "开投影仪"
+    - "打开投影仪"
+    - "我要看电影"
+
+projector_off:
+  description: "关闭投影仪"
+  examples:
+    - "关闭投影"
+    - "关掉投影仪"
+    - "关投影"
+
+projector_volume_up:
+  description: "投影音量增加"
+  examples:
+    - "声音大一点"
+    - "投影声音调大"
+    - "大点声"
+
+projector_volume_down:
+  description: "投影音量减少"
+  examples:
+    - "声音小一点"
+    - "投影声音调小"
+    - "小点声"
+
+# 空调控制 (Phase 2)
+ac_on:
+  description: "打开空调"
+  examples:
+    - "开空调"
+    - "打开空调"
+  enabled: false
+
+ac_off:
+  description: "关闭空调"
+  examples:
+    - "关空调"
+    - "关闭空调"
+  enabled: false
+
+ac_temperature:
+  description: "设置空调温度"
+  examples:
+    - "空调调到{temperature}度"
+    - "温度设为{temperature}度"
+    - "调到{temperature}度"
+  slots:
+    temperature:
+      type: "number"
+      required: true
+      range: [16, 30]
+  enabled: false
+
+# 场景
+scene_activate:
+  description: "激活场景"
+  examples:
+    - "打开{scene}模式"
+    - "切换到{scene}模式"
+    - "{scene}模式"
+  slots:
+    scene:
+      type: "scene"
+      required: true
+      values:
+        movie_night: ["观影", "看电影", "电影"]
+        good_night: ["晚安", "睡觉", "休息"]
+        leave_home: ["离家", "出门"]
+
+# 查询
+query_temperature:
+  description: "查询温度"
+  examples:
+    - "现在多少度"
+    - "室内温度"
+    - "气温多少"
+
+query_device_status:
+  description: "查询设备状态"
+  examples:
+    - "灯开着吗"
+    - "投影仪状态"
+    - "空调开没开"
+
+# 系统
+greeting:
+  description: "问候"
+  examples:
+    - "你好"
+    - "在吗"
+    - "嘿螃蟹"
+
+thanks:
+  description: "感谢"
+  examples:
+    - "谢谢"
+    - "感谢"
+    - "太棒了"
+
+cancel:
+  description: "取消"
+  examples:
+    - "算了"
+    - "取消"
+    - "不用了"
